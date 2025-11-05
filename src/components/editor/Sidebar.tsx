@@ -559,29 +559,37 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         initial={{ x: -280 }}
         animate={{ x: isOpen ? 0 : -280 }}
         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-        className="fixed left-0 top-16 h-[calc(100vh-4rem)] w-20 bg-white border-r border-gray-200 z-40 flex flex-col items-center py-4 gap-2"
+        className="fixed left-0 top-14 sm:top-16 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] w-16 sm:w-20 bg-white border-r border-gray-200 z-[10000] flex flex-col items-center py-2 sm:py-4 gap-2"
       >
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`w-16 h-16 rounded-lg flex flex-col items-center justify-center gap-1 transition-colors ${
+            className={`w-12 h-12 sm:w-16 sm:h-16 rounded-lg flex flex-col items-center justify-center gap-0.5 sm:gap-1 transition-colors ${
               activeTab === tab.id
-                ? 'bg-purple-100 text-purple-600'
+                ? 'bg-gray-100 text-gray-700'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
-            <tab.icon className="w-6 h-6" />
-            <span className="text-xs font-medium">{tab.name}</span>
+            <tab.icon className="w-4 h-4 sm:w-6 sm:h-6" />
+            <span className="text-[10px] sm:text-xs font-medium hidden sm:block">{tab.name}</span>
           </button>
         ))}
       </motion.div>
 
+      {/* Overlay for mobile */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
+          onClick={onClose}
+        />
+      )}
+      
       <motion.div
         initial={{ x: -280 }}
-        animate={{ x: isOpen ? 80 : -280 }}
+        animate={{ x: isOpen ? 0 : -280 }}
         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-        className="fixed left-0 top-16 h-[calc(100vh-4rem)] w-72 bg-white border-r border-gray-200 z-30 overflow-y-auto"
+        className="fixed left-16 lg:left-20 top-14 sm:top-16 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] w-64 sm:w-72 bg-white border-r border-gray-200 z-[10000] overflow-y-auto shadow-lg lg:shadow-none"
       >
         <div className="p-4">
           <div className="flex items-center justify-between mb-4">

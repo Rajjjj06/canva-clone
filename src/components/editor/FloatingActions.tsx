@@ -65,12 +65,12 @@ export default function FloatingActions() {
 
   return (
     <>
-      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40">
+      <div className="fixed bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-40 w-full max-w-fit px-2 sm:px-0">
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-full shadow-2xl border border-gray-200 px-6 py-3 flex items-center gap-4"
+          className="bg-white rounded-full shadow-2xl border border-gray-200 px-3 sm:px-6 py-2 sm:py-3 flex items-center gap-2 sm:gap-4"
         >
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -79,10 +79,10 @@ export default function FloatingActions() {
             className="flex flex-col items-center gap-1 group"
             title="Add Text"
           >
-            <div className="w-10 h-10 rounded-full bg-purple-100 group-hover:bg-purple-200 flex items-center justify-center transition-colors">
-              <Plus className="w-5 h-5 text-purple-600" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-purple-100 group-hover:bg-purple-200 flex items-center justify-center transition-colors">
+              <Plus className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
             </div>
-            <span className="text-xs text-gray-600">Text</span>
+            <span className="text-xs text-gray-600 hidden sm:block">Text</span>
           </motion.button>
 
           <motion.button
@@ -92,13 +92,13 @@ export default function FloatingActions() {
             className="flex flex-col items-center gap-1 group"
             title="Add Shape"
           >
-            <div className="w-10 h-10 rounded-full bg-blue-100 group-hover:bg-blue-200 flex items-center justify-center transition-colors">
-              <Plus className="w-5 h-5 text-blue-600" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-100 group-hover:bg-blue-200 flex items-center justify-center transition-colors">
+              <Plus className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
             </div>
-            <span className="text-xs text-gray-600">Shape</span>
+            <span className="text-xs text-gray-600 hidden sm:block">Shape</span>
           </motion.button>
 
-          <div className="w-px h-8 bg-gray-300" />
+          <div className="w-px h-6 sm:h-8 bg-gray-300" />
 
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -108,10 +108,10 @@ export default function FloatingActions() {
             className="flex flex-col items-center gap-1 group disabled:opacity-50 disabled:cursor-not-allowed"
             title="Duplicate"
           >
-            <div className="w-10 h-10 rounded-full bg-green-100 group-hover:bg-green-200 flex items-center justify-center transition-colors">
-              <Copy className="w-5 h-5 text-green-600" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-green-100 group-hover:bg-green-200 flex items-center justify-center transition-colors">
+              <Copy className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
             </div>
-            <span className="text-xs text-gray-600">Copy</span>
+            <span className="text-xs text-gray-600 hidden sm:block">Copy</span>
           </motion.button>
 
           <motion.button
@@ -122,10 +122,10 @@ export default function FloatingActions() {
             className="flex flex-col items-center gap-1 group disabled:opacity-50 disabled:cursor-not-allowed"
             title="Delete"
           >
-            <div className="w-10 h-10 rounded-full bg-red-100 group-hover:bg-red-200 flex items-center justify-center transition-colors">
-              <Trash2 className="w-5 h-5 text-red-600" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-red-100 group-hover:bg-red-200 flex items-center justify-center transition-colors">
+              <Trash2 className="w-4 h-4 sm:w-5 sm:h-5 text-red-600" />
             </div>
-            <span className="text-xs text-gray-600">Delete</span>
+            <span className="text-xs text-gray-600 hidden sm:block">Delete</span>
           </motion.button>
         </motion.div>
       </div>
@@ -134,10 +134,10 @@ export default function FloatingActions() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setShowLayers(!showLayers)}
-        className="fixed bottom-8 right-8 w-14 h-14 bg-white rounded-full shadow-xl border border-gray-200 flex items-center justify-center z-40"
+        className="fixed bottom-4 sm:bottom-8 right-4 sm:right-8 w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full shadow-xl border border-gray-200 flex items-center justify-center z-40"
         title="Layers"
       >
-        <Layers className="w-6 h-6 text-gray-700" />
+        <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700" />
       </motion.button>
 
       {showLayers && (
@@ -145,7 +145,7 @@ export default function FloatingActions() {
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="fixed bottom-24 right-8 w-64 bg-white rounded-lg shadow-2xl border border-gray-200 p-4 z-40"
+          className="fixed bottom-20 sm:bottom-24 right-4 sm:right-8 w-64 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-2xl border border-gray-200 p-4 z-40"
         >
           <h3 className="font-semibold text-gray-900 mb-3">Layers</h3>
           <div className="space-y-2 max-h-80 overflow-y-auto">

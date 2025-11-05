@@ -51,12 +51,19 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
+        <>
+          {/* Overlay for mobile */}
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
+            onClick={onClose}
+          />
+          
+          <motion.div
           initial={{ x: 320 }}
           animate={{ x: 0 }}
           exit={{ x: 320 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed right-0 top-16 h-[calc(100vh-4rem)] w-80 bg-white border-l border-gray-200 shadow-lg overflow-y-auto z-30"
+          className="fixed right-0 top-14 sm:top-16 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] w-full sm:w-80 max-w-sm bg-white border-l border-gray-200 shadow-lg overflow-y-auto z-[10000] [&_input[type='range']]:accent-gray-600 [&_input[type='color']]:accent-gray-600"
         >
           <div className="p-4">
             <div className="flex items-center justify-between mb-6">
@@ -76,24 +83,23 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
                     <Palette className="w-4 h-4" />
                     Color
                   </label>
-                  <div className="grid grid-cols-5 gap-2 mb-3">
-                    {presetColors.map((color) => (
-                      <button
-                        key={color}
-                        onClick={() => handleColorChange(color)}
-                        className="w-full aspect-square rounded-lg border-2 hover:scale-110 transition-transform"
-                        style={{
-                          backgroundColor: color,
-                          borderColor: (selectedElement.type === 'text' ? selectedElement.color : selectedElement.backgroundColor) === color ? '#6A5ACD' : '#E5E7EB'
-                        }}
-                      />
-                    ))}
-                  </div>
+                         <div className="grid grid-cols-5 gap-2 mb-3">
+                           {presetColors.map((color) => (
+                             <button
+                               key={color}
+                               onClick={() => handleColorChange(color)}
+                               className="w-full aspect-square rounded-lg border-2 border-gray-300 hover:scale-110 hover:border-gray-400 transition-transform"
+                               style={{
+                                 backgroundColor: color,
+                               }}
+                             />
+                           ))}
+                         </div>
                   <input
                     type="color"
                     value={selectedElement.type === 'text' ? selectedElement.color || '#000000' : selectedElement.backgroundColor || '#6A5ACD'}
                     onChange={(e) => handleColorChange(e.target.value)}
-                    className="w-full h-10 rounded-lg cursor-pointer"
+                    className="w-full h-10 rounded-lg cursor-pointer focus:outline-none focus:ring-2 focus:ring-gray-400"
                   />
                 </div>
               )}
@@ -108,7 +114,7 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
                     <select
                       value={selectedElement.fontFamily}
                       onChange={(e) => handleFontFamilyChange(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400"
                     >
                       <option value="Inter">Inter</option>
                       <option value="Arial">Arial</option>
@@ -122,14 +128,17 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
                     <label className="text-sm font-medium text-gray-700 mb-3 block">
                       Font Size: {selectedElement.fontSize}px
                     </label>
-                    <input
-                      type="range"
-                      min="12"
-                      max="120"
-                      value={selectedElement.fontSize}
-                      onChange={(e) => handleFontSizeChange(Number(e.target.value))}
-                      className="w-full"
-                    />
+                  <input
+                    type="range"
+                    min="12"
+                    max="120"
+                    value={selectedElement.fontSize}
+                    onChange={(e) => handleFontSizeChange(Number(e.target.value))}
+                    className="w-full accent-gray-600"
+                    style={{
+                      accentColor: '#4B5563',
+                    }}
+                  />
                   </div>
 
                   <div>
@@ -140,31 +149,19 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
                     <div className="flex gap-2">
                       <button
                         onClick={() => handleTextAlignChange('left')}
-                        className={`flex-1 p-2 rounded-lg border ${
-                          selectedElement.textAlign === 'left'
-                            ? 'bg-purple-100 border-purple-500'
-                            : 'border-gray-300 hover:bg-gray-50'
-                        }`}
+                        className="flex-1 p-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
                       >
                         <AlignLeft className="w-5 h-5 mx-auto" />
                       </button>
                       <button
                         onClick={() => handleTextAlignChange('center')}
-                        className={`flex-1 p-2 rounded-lg border ${
-                          selectedElement.textAlign === 'center'
-                            ? 'bg-purple-100 border-purple-500'
-                            : 'border-gray-300 hover:bg-gray-50'
-                        }`}
+                        className="flex-1 p-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
                       >
                         <AlignCenter className="w-5 h-5 mx-auto" />
                       </button>
                       <button
                         onClick={() => handleTextAlignChange('right')}
-                        className={`flex-1 p-2 rounded-lg border ${
-                          selectedElement.textAlign === 'right'
-                            ? 'bg-purple-100 border-purple-500'
-                            : 'border-gray-300 hover:bg-gray-50'
-                        }`}
+                        className="flex-1 p-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
                       >
                         <AlignRight className="w-5 h-5 mx-auto" />
                       </button>
@@ -184,7 +181,10 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
                   step="0.01"
                   value={selectedElement.opacity || 1}
                   onChange={(e) => handleOpacityChange(Number(e.target.value))}
-                  className="w-full"
+                  className="w-full accent-gray-600"
+                  style={{
+                    accentColor: '#4B5563',
+                  }}
                 />
               </div>
 
@@ -198,7 +198,10 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
                   max="360"
                   value={selectedElement.rotation || 0}
                   onChange={(e) => handleRotationChange(Number(e.target.value))}
-                  className="w-full"
+                  className="w-full accent-gray-600"
+                  style={{
+                    accentColor: '#4B5563',
+                  }}
                 />
               </div>
 
@@ -211,6 +214,7 @@ export default function RightPanel({ isOpen, onClose }: RightPanelProps) {
             </div>
           </div>
         </motion.div>
+        </>
       )}
     </AnimatePresence>
   );

@@ -8,6 +8,7 @@ interface EditorContextType extends EditorState {
   selectElement: (id: string | null) => void;
   replaceElements: (elements: CanvasElement[]) => void;
   setZoom: (zoom: number) => void;
+  selectionCounter: number;
   undo: () => void;
   redo: () => void;
 }
@@ -45,6 +46,7 @@ export const EditorProvider = ({ children }: { children: ReactNode }) => {
     },
   ]);
   const [selectedElementId, setSelectedElementId] = useState<string | null>(null);
+  const [selectionCounter, setSelectionCounter] = useState(0);
   const [zoom, setZoom] = useState(100);
 
   const addElement = (element: CanvasElement) => {
@@ -59,11 +61,14 @@ export const EditorProvider = ({ children }: { children: ReactNode }) => {
     setElements(elements.filter(el => el.id !== id));
     if (selectedElementId === id) {
       setSelectedElementId(null);
+      setSelectionCounter(prev => prev + 1);
     }
   };
 
   const selectElement = (id: string | null) => {
     setSelectedElementId(id);
+    // Increment counter even if same element to trigger panel reopen on mobile
+    setSelectionCounter(prev => prev + 1);
   };
 
   const replaceElements = (newElements: CanvasElement[]) => {
@@ -83,6 +88,7 @@ export const EditorProvider = ({ children }: { children: ReactNode }) => {
         elements,
         selectedElementId,
         zoom,
+        selectionCounter,
         addElement,
         updateElement,
         deleteElement,

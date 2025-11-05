@@ -1,3 +1,44 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Remove purple indicators from right panel range inputs */
+input[type='range'] {
+  accent-color: #4B5563 !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #4B5563;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input[type='range']::-moz-range-thumb {
+  background: #4B5563;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  background: #E5E7EB;
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type='range']::-moz-range-track {
+  background: #E5E7EB;
+  height: 4px;
+  border-radius: 2px;
+}
